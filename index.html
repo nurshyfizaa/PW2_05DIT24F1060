@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bloom College</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        h1 {
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            padding: 20px;
+        }
+
+        p {
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: larger;
+        }
+
+        h3 {
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: large;
+        }
+
+        form {
+            width: 100w;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: large;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        .gender {
+            margin-top: 5px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .buttons input {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 3px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>BLOOM COLLEGE</h1>
+    <p>Student Registration Form</p>
+
+    <!--Registeration Form-->
+    <form id="registerForm" onsubmit="validateAndShow(event)">
+        <!--Student Image-->
+        <label for="studentImage">Student Image:</label>
+        <input type="file" id="studentImage" name="studentImage" accept="image/*" required>
+        <small>(less than 5 MB)</small>
+
+        <!--Student Name-->
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" name="studentName" placeholder="Full Name"
+            oninput="this.value = this.value.toUpperCase();" required>
+
+        <!--Father's Name-->
+        <label for="fatherName">Father's Name:</label>
+        <input type="text" id="fatherName" name="fatherName" placeholder="Father's Full Name"
+            oninput="this.value = this.value.toUpperCase();" required>
+
+        <!--mother's Name-->
+        <label for="motherName">Mother's Name:</label>
+        <input type="text" id="motherName" name="motherName" placeholder="Mother's Full Name"
+            oninput="this.value = this.value.toUpperCase();" required>
+
+        <!--Gender-->
+        <label>Gender:</label>
+        <div class="gender">
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+        </div>
+
+        <!--Date Birth-->
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <!--Email-->
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" placeholder="email@domain.com" required
+            onfocus="this.style.backgroundColor='lightyellow';"
+            onblur="this.style.backgroundColor='white'; validateEmail();">
+        <span id="emailError" class="error-message">*Please enter a valid email format (e.g. user@example.com)</span>
+
+        <!--Level-->
+        <label for="level">Level:</label>
+        <select id="level" name="level" required>
+            <option value="">-- Select Level --</option>
+            <option value="Phd">PhD</option>
+            <option value="Masters">Masters</option>
+            <option value="Bachelors">Bachelors</option>
+        </select>
+
+        <!--Department-->
+        <label for="department">Department:</label>
+        <select id="department" name="department" required>
+            <option value="">-- Select Department --</option>
+            <option value="Computer Engineering">Computer Engineering</option>
+            <option value="Electrical Engineering">Electrical Engineering</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+        </select>
+
+        <!--No.Tel-->
+        <label for="tel">Tel/Mobile:</label>
+        <input type="text" id="tel" name="tel" placeholder="0X XXX XXXX" required>
+
+        <!--Address-->
+        <h3 class="section-title">Address</h3>
+
+        <!--State-->
+        <label for="state">State:</label>
+        <input type="text" id="state" name="state" placeholder="State" required>
+
+        <!--City-->
+        <label for="city">City:</label>
+        <input type="text" id="city" name="city" placeholder="City" required>
+
+        <label for="postcode">Postcode:</label>
+        <input type="text" id="postcode" name="postcode" placeholder="Postcode" required>
+
+        <div class="buttons">
+            <input type="submit" value="Register" class="btn btn-primary">
+            <input type="reset" value="Reset" class="btn btn-secondary">
+        </div>
+    </form>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel">Registration Successful</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    Your details have been saved!
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const emailError = document.getElementById('emailError');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // basic email pattern
+
+            if (email && !emailPattern.test(email)) {
+                emailError.style.display = 'block';
+            } else {
+                emailError.style.display = 'none';
+            }
+        }
+
+        function validateAndShow(event) {
+            event.preventDefault();
+            const form = document.getElementById("registerForm");
+            const emailError = document.getElementById('emailError');
+
+            // Ensure email format valid before showing popup
+            validateEmail();
+            if (emailError.style.display === 'block') {
+                alert("Please correct your email format before submitting.");
+                return;
+            }
+
+            if (form.checkValidity()) {
+                const modal = new bootstrap.Modal(document.getElementById('successModal'));
+                modal.show();
+                form.reset(); // optional: reset after success
+            } else {
+                form.reportValidity();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
